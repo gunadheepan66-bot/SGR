@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create an SGR digital membership card in your browser."><title>Party Membership Card | SGR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="join.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="./"><span class="mark">ஸ்ரீ</span><span><b>ஸ்ரீ காந்தி இராமதாஸ்</b><small>மக்கள் சேவையில்</small></span></a><a class="back" href="./">← முதன்மைப் பக்கம்</a></header>
+<main class="wrap">
+<section class="intro"><span class="eyebrow">SGR DIGITAL MEMBERSHIP</span><h1>உங்கள் அடையாளம்.<br><em>உங்கள் பங்களிப்பு.</em></h1><p>விவரங்களை நிரப்பி, உங்கள் Party Membership Card-ஐ PNG வடிவில் உருவாக்குங்கள்.</p></section>
+<div class="layout">
+<section class="panel"><div class="panel-title">01 / உறுப்பினர் விவரங்கள் <small>Browser-ல் மட்டும் செயலாக்கப்படும்</small></div>
+<form id="memberForm">
+<label>முழுப் பெயர் <i>*</i><input id="fullName" maxlength="48" autocomplete="name" required placeholder="உங்கள் முழுப் பெயர்"></label>
+<div class="two"><label>பிறந்த தேதி<input id="dob" type="date"></label><label>மாவட்டம் <i>*</i><input id="district" maxlength="32" required placeholder="மாவட்டம்"></label></div>
+<label>சட்டமன்றத் தொகுதி <i>*</i><input id="constituency" maxlength="42" required placeholder="தொகுதி"></label>
+<label>புகைப்படம் <i>*</i><span class="upload"><b>புகைப்படத்தைத் தேர்வு செய்யவும்</b><small>JPG / PNG / WEBP · அதிகபட்சம் 5 MB</small><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required></span></label>
+<label class="consent"><input id="consent" type="checkbox" required><span>எனது விவரங்கள் இந்த browser-ல் மட்டும் பயன்படுத்தப்படும்; server-க்கு அனுப்பப்படாது என்பதை புரிந்துகொண்டேன்.</span></label>
+<button type="submit">அடையாள அட்டையை உருவாக்கு <b>↗</b></button><p class="privacy">● No database · No upload · No local storage</p><p id="error" role="alert"></p>
+</form></section>
+<section class="panel preview"><div class="panel-title">02 / CARD PREVIEW <small>PNG · 1050 × 660 px</small></div><div class="stage"><div id="empty"><b>ID</b><strong>உங்கள் அட்டை இங்கே தோன்றும்</strong><small>விவரங்களை நிரப்பி உருவாக்கவும்</small></div><canvas id="card" width="1050" height="660"></canvas></div><button id="download" class="download" disabled>↓ PNG பதிவிறக்கம்</button><p class="disclaimer">இது browser-ல் உருவாக்கப்படும் digital card design மட்டுமே. Server-side membership registration அல்லது official verification இதில் இல்லை.</p></section>
+</div><footer>© <span id="year"></span> SGR · ஸ்ரீ காந்தி இராமதாஸ் <span>உங்கள் தனியுரிமை முக்கியம்.</span></footer>
+</main><script src="join.js"></script></body></html>
