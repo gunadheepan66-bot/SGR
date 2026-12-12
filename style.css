@@ -2,3 +2,69 @@
 @media(max-width:900px){.nav{gap:18px}.hero{padding-left:6%;padding-right:6%;min-height:590px}.hero-visual{height:420px}.role-grid{grid-template-columns:repeat(2,1fr)}.section-pad{padding:75px 6%}}
 @media(max-width:650px){.topline{padding:0 5%;font-size:9px}.topline span:last-child{display:none}.header{height:72px;padding:0 5%}.brand-mark{width:36px;height:36px}.brand strong{font-size:16px}.menu-toggle{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:10px}.menu-toggle span{width:25px;height:2px;background:#173d2b}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#f7f7f2;padding:20px 5% 25px;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid #e4e8df}.nav.open{display:flex}.nav a{padding:14px 0}.nav .nav-cta{padding:13px 16px;margin-top:8px;text-align:center}.hero{display:flex;flex-direction:column;align-items:stretch;padding:55px 5% 55px;min-height:0}.hero-text{padding-bottom:0}.hero h1{font-size:clamp(43px,13vw,65px);margin:20px 0 12px}.hero-copy{font-size:13px}.hero-actions{margin-top:23px}.btn{font-size:11px;padding:13px 15px}.hero-meta{margin-top:25px}.hero-visual{height:350px;margin-top:22px}.visual-frame{right:8%;width:78%;height:95%}.visual-label{bottom:15px;left:0;padding:12px 15px}.visual-label strong{font-size:16px}.hero-stamp{width:75px;height:75px;right:1%;top:7%;font-size:10px}.hero-stamp strong{font-size:16px}.hero-bottom{bottom:18px;left:5%;right:5%;font-size:8px}.section-pad{padding:60px 5%}.intro-grid,.contact{grid-template-columns:1fr;gap:25px}.intro h2,.section-heading h2,.contact h2{font-size:36px}.intro-content p{font-size:13px}.section-heading{display:block;margin-bottom:28px}.section-heading>p{margin-top:20px;font-size:12px}.role-grid{gap:10px}.role-card{padding:18px;min-height:230px}.role-icon{margin:20px 0 13px}.role-card h3{font-size:17px}.role-card p{font-size:10px}.card-arrow{right:16px;bottom:16px}.quote-band{padding:55px 6%}.quote-band blockquote{font-size:28px}.updates-placeholder{padding:22px 18px;gap:15px}.updates-placeholder strong{font-size:14px}.updates-placeholder p{font-size:11px}.update-tag{right:12px;top:12px;font-size:8px}.contact{gap:20px}.contact-details a{padding:17px 0}.contact-details strong{font-size:14px}.footer{padding:28px 5%;grid-template-columns:1fr auto}.footer>span{grid-column:1/-1;grid-row:2}.back-top{grid-column:2;grid-row:1}.copyright{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+
+/* SGR warm yellow-orange and deep-red theme */
+:root {
+  --sgr-cream: #fff8e9;
+  --sgr-paper: #fffdf7;
+  --sgr-yellow: #f5c542;
+  --sgr-orange: #e89a22;
+  --sgr-red: #7b1e1e;
+  --sgr-deep: #451315;
+  --sgr-ink: #321b18;
+  --sgr-muted: #806c5e;
+}
+body { background: var(--sgr-cream); color: var(--sgr-ink); }
+.topline { background: var(--sgr-deep); color: #ffedc0; }
+.header { background: var(--sgr-cream); border-bottom-color: #ead9b8; }
+.brand-mark, .hero-stamp { background: var(--sgr-yellow); color: var(--sgr-deep); }
+.nav a:hover, .hero h1 em, .intro h2 span, .section-heading h2 span,
+.contact h2 span { color: var(--sgr-orange); }
+.nav-cta, .btn-primary { background: var(--sgr-red); color: #fffaf0 !important; }
+.btn-primary span, .scroll-note b, .text-link span, .back-top { color: var(--sgr-yellow); }
+.dot { background: var(--sgr-orange); }
+.hero { background: linear-gradient(115deg, #fff9e9 0%, #f7e7bd 100%); }
+.hero:before { border-color: #e8c96e; }
+.eyebrow, .section-kicker { color: #8a5a2a; }
+.hero-copy, .intro-content p, .section-heading>p { color: var(--sgr-muted); }
+.meta-line { background: var(--sgr-orange); }
+.btn-ghost { border-color: #dfc58f; color: var(--sgr-deep); }
+.visual-frame { border-color: #e2bd63; }
+.visual-label { background: #fffaf0; color: var(--sgr-deep); }
+.visual-label small, .visual-label span { color: #9a7652; }
+.intro, .updates, .role-card { background: var(--sgr-paper); }
+.roles { background: #fff3d8; }
+.role-card { border-color: #f0dfbd; }
+.role-card.featured { background: var(--sgr-red); color: #fff8e8; }
+.featured p { color: #f0d9bd; }
+.role-icon, .card-arrow { color: var(--sgr-orange); }
+.quote-band { background: var(--sgr-yellow); color: var(--sgr-deep); }
+.update-symbol { background: #fff0c4; color: var(--sgr-red); }
+.updates-placeholder { border-color: #ead7b0; }
+.contact { background: var(--sgr-deep); color: #fff8e8; }
+.contact .section-kicker { color: var(--sgr-yellow); }
+.contact-copy p { color: #e9cdbd; }
+.contact-details a { border-bottom-color: #77403a; }
+.contact-details small { color: #e3bba2; }
+.contact-details a>span { color: var(--sgr-yellow); }
+.footer { background: #321012; color: #fff0d2; }
+.footer>span, .footer-brand small { color: #d7b99c; }
+.footer-brand strong { color: #fff8e8; }
+
+/* Inline SVG signature replaces the left hero headline */
+.hero-signature { width: min(100%, 720px); margin: 24px 0 18px; }
+.signature-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.signature-stroke {
+  fill: none;
+  stroke: var(--sgr-red);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 650px) {
+  .hero-signature { width: 100%; max-width: 100%; margin: 18px 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature-stroke { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+}
