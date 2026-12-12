@@ -59,3 +59,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offs
 @media(max-width:680px){.hero{padding-top:42px;padding-bottom:58px}.hero-portrait{height:350px}.portrait-image{max-height:365px}.section{padding-top:58px;padding-bottom:58px}.contact{padding-top:62px;padding-bottom:62px}.contact-list{gap:9px}.contact-list a{padding:15px 14px}.contact-list strong{font-size:13px}.footer{grid-template-columns:1fr auto;gap:15px;padding:25px 6%}.footer-location{grid-column:1/-1;grid-row:2;justify-self:start;text-align:left}.back-top{grid-column:2;grid-row:1}.copyright{grid-column:1/-1;grid-row:3}.updates-empty{align-items:flex-start;padding-top:24px;padding-bottom:24px}}
 @media(max-width:380px){.brand-copy strong{font-size:12px}.hero h1{font-size:46px}.hero-buttons{gap:8px}.button{font-size:9px;padding:0 10px}.contact-list strong{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.hero-copy,.hero-portrait{animation:sgr-rise .75s ease both}.hero-portrait{animation-delay:.12s}@keyframes sgr-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Anek Tamil is the primary Tamil typeface; Manrope remains for Latin UI text. */
+body{font-family:'Anek Tamil',Manrope,sans-serif}
