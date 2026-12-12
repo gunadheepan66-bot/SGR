@@ -62,3 +62,41 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offs
 
 /* Anek Tamil is the primary Tamil typeface; Manrope remains for Latin UI text. */
 body{font-family:'Anek Tamil',Manrope,sans-serif}
+
+
+
+/* ===== Hero spacing + animated signature refinement ===== */
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(36px,6vw,100px);align-items:center;padding-top:64px;padding-bottom:86px;min-height:650px}
+.hero-copy{max-width:640px;padding:0;align-self:center}
+.hero-overline{margin:0 0 20px;font-size:15px}
+.signature-wrap{width:min(100%,610px);margin:0 0 18px;position:relative;color:var(--wine);overflow:visible}
+.hero-signature{display:block;width:100%;height:auto;max-height:165px;overflow:visible}
+.signature-path{stroke-dasharray:5200;stroke-dashoffset:5200;animation:signature-write 4.8s cubic-bezier(.55,.05,.35,1) .35s forwards}
+.signature-caption{position:absolute;left:2px;bottom:-12px;font-size:10px;letter-spacing:.08em;color:#9a806d;opacity:0;animation:signature-caption-in .6s ease 5.1s forwards}
+@keyframes signature-write{to{stroke-dashoffset:0}}
+@keyframes signature-caption-in{to{opacity:1;transform:translateY(0)}}
+.hero-description{margin-top:26px;max-width:470px}
+.hero-buttons{margin-top:28px}
+.hero-footnote{margin-top:34px}
+.hero-portrait{min-width:0;height:clamp(390px,39vw,500px);max-height:500px}
+.portrait-image{max-width:100%;width:auto;max-height:100%;object-fit:contain}
+.portrait-caption{left:0;bottom:24px}
+@media(max-width:900px){
+ .hero{column-gap:28px;padding-left:6%;padding-right:6%}
+ .hero-signature{max-height:130px}
+}
+@media(max-width:680px){
+ .hero{gap:20px;padding:44px 6% 58px;min-height:0}
+ .hero-copy{width:100%}
+ .hero-overline{margin-bottom:15px}
+ .signature-wrap{width:100%;max-width:520px;margin-bottom:14px}
+ .hero-signature{max-height:110px}
+ .signature-caption{font-size:9px;bottom:-10px}
+ .hero-description{margin-top:22px}
+ .hero-portrait{height:340px;margin-top:6px}
+ .portrait-caption{left:0;bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .signature-path{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+ .signature-caption{animation:none;opacity:1}
+}
