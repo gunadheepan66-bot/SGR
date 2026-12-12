@@ -1,4 +1,4 @@
-# இரா. அருள் - Premium Political Website
+# ஸ்ரீ காந்தி இராமதாஸ்
 
 Responsive one-page political profile website built with plain HTML, CSS and JavaScript.
 
