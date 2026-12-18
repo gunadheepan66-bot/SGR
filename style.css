@@ -66,3 +66,8 @@
 .visual-index>span{color:#D62828}
 .visual-index i{background:#003049}
 .news-feed::-webkit-scrollbar-thumb{background:#FCBF49}
+
+/* Signature signing video replaces the SVG draw animation */
+.signature-wrap{width:min(100%,390px);margin:14px 0 3px}
+.signature-video{display:block;width:100%;height:auto;mix-blend-mode:multiply;object-fit:contain}
+@media(max-width:720px){.signature-wrap{width:min(82%,330px)}}
