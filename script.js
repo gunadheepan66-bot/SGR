@@ -66,7 +66,14 @@ if (year) year.textContent = new Date().getFullYear();
     const articleLink = (links.find(link => link.rel === 'alternate') || {}).href || 'https://pmkoff.blogspot.com/';
     const rawHtml = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '';
     const parsed = new DOMParser().parseFromString(rawHtml, 'text/html');
-    const image = (entry.media$thumbnail && entry.media$thumbnail.url) || (parsed.querySelector('img') && parsed.querySelector('img').getAttribute('src')) || '';
+    const contentImage = parsed.querySelector('img') && (parsed.querySelector('img').getAttribute('data-src') || parsed.querySelector('img').getAttribute('src'));
+    const thumbnailImage = entry.media$thumbnail && entry.media$thumbnail.url;
+    // Blogger's media$thumbnail is usually only 72px wide. Upgrade its size,
+    // and prefer the original image embedded in the full post content.
+    const upgradeImage = value => value ? value
+      .replace(/\\/s\\d+(?:-c)?\\//, '/s1600/')
+      .replace(/=s\\d+(?:-c)?$/, '=s1600') : '';
+    const image = upgradeImage(contentImage) || upgradeImage(thumbnailImage) || '';
     const excerpt = (parsed.body.textContent || '').replace(/\s+/g, ' ').trim();
     const labels = (entry.category || []).map(item => item.term).filter(Boolean);
     return {
