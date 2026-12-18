@@ -168,3 +168,33 @@ body{background:var(--paper);color:var(--ink)}
  .nav{background:#1D1B18;border-color:var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* HERO SPACING REFINEMENT */
+.hero{padding-top:48px;padding-bottom:56px;gap:clamp(32px,4.5vw,70px)}
+.hero-kicker{margin:20px 0 8px}
+.hero h1{line-height:1.1}
+.signature-wrap{width:min(100%,370px);margin:8px 0 0}
+.signature-wrap>span{margin:0 0 2px;font-size:9px;letter-spacing:.02em}
+.signature-svg{display:block;width:100%;height:auto;overflow:visible}
+.signature-stroke{fill:none;stroke:var(--yellow);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--path-length,1);stroke-dashoffset:var(--path-length,1)}
+.signature-wrap.is-drawing .signature-stroke{animation:signature-stroke-draw .48s cubic-bezier(.35,.02,.25,1) forwards;animation-delay:calc(var(--stroke-order)*.095s)}
+@keyframes signature-stroke-draw{to{stroke-dashoffset:0}}
+.hero-description{margin-top:8px;line-height:1.72}
+.hero-actions{margin-top:19px}
+.hero-meta{margin-top:18px}
+@media(max-width:820px){
+ .hero{padding-top:42px;padding-bottom:58px;gap:25px}
+ .hero-kicker{margin-top:16px}
+ .signature-wrap{width:min(82%,360px)}
+}
+@media(max-width:560px){
+ .hero{padding-top:34px;padding-bottom:54px;gap:18px}
+ .hero-kicker{margin-top:14px}
+ .hero h1{line-height:1.08}
+ .signature-wrap{width:min(88%,340px);margin-top:7px}
+ .hero-description{margin-top:7px;line-height:1.65}
+ .hero-actions{margin-top:16px}
+ .hero-meta{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.signature-stroke{stroke-dashoffset:0!important;animation:none!important}}
