@@ -13,6 +13,103 @@ if (toggle && nav) {
   }));
 }
 
+
+/* Accessible Tamil / English language switch */
+(() => {
+  const copy = {
+    '.brand-name strong':['மக்கள் இயக்கம்','Makkal Iyakkam'],
+    'header .brand-name small':['பெயர் மற்றும் அடையாளம் விரைவில் அறிவிக்கப்படும்','Name and identity to be announced'],
+    '.nav a:nth-child(1)':['அறிமுகம்','About'],
+    '.nav a:nth-child(2)':['செய்திகள்','News'],
+    '.nav a:nth-child(3)':['கொள்கைகள்','Principles'],
+    '.nav a:nth-child(4)':['செயல்பாடுகள்','Activities'],
+    '.nav a:nth-child(5)':['அமைப்பு','Organisation'],
+    '.nav-join':['உறுப்பினராக இணையுங்கள் <span>↗</span>','Become a Member <span>↗</span>'],
+    '.eyebrow':['<i></i> மக்கள் இயக்கம் · அதிகாரப்பூர்வ தளம்','<i></i> MAKKAL IYAKKAM · OFFICIAL WEBSITE'],
+    '.hero-kicker':['மக்கள் பங்கேற்பு · பொது பொறுப்பு','PUBLIC PARTICIPATION · PUBLIC RESPONSIBILITY'],
+    '.hero h1':['மக்களுடன்<br><em>ஒரு புதிய பயணம்.</em>','A NEW JOURNEY<br><em>WITH THE PEOPLE.</em>'],
+    '.signature-wrap>span':['அதிகாரப்பூர்வ கையொப்பம்','OFFICIAL SIGNATURE'],
+    '.hero-description':['கொள்கைகள், மக்கள் பங்கேற்பு, அமைப்பு வளர்ச்சி மற்றும் பொதுச் செயல்பாடுகள் குறித்த அதிகாரப்பூர்வ தகவல்களுக்கான தளம்.','The official platform for information on principles, public participation, organisational development and public activities.'],
+    '.button-primary':['இயக்கத்தை அறியுங்கள் <span>↗</span>','Explore the Movement <span>↗</span>'],
+    '.button-secondary':['உறுப்பினராக இணையுங்கள்','Become a Member'],
+    '.hero-meta':['<span>கொள்கை</span><b></b><span>அமைப்பு</span><b></b><span>மக்கள் பங்கேற்பு</span>','<span>Principles</span><b></b><span>Organisation</span><b></b><span>People</span>'],
+    '.photo-caption span':['மக்கள் இயக்கம்','MAKKAL IYAKKAM'],
+    '.photo-caption strong':['மக்களுடன். மக்களுக்காக.','WITH THE PEOPLE. FOR THE PEOPLE.'],
+    '.visual-index small':['மக்கள் · பங்கேற்பு · பொறுப்பு','PEOPLE · PARTICIPATION · RESPONSIBILITY'],
+    '.hero-scroll':['<span></span> தொடர்ந்து பாருங்கள்','<span></span> SCROLL TO EXPLORE'],
+    '.section-tag':['01 <span>இயக்கம் பற்றி</span>','01 <span>ABOUT THE MOVEMENT</span>'],
+    '.intro-grid h2':['ஒரு அமைப்பு.<br><em>பல குரல்கள்.</em>','ONE MOVEMENT.<br><em>MANY VOICES.</em>'],
+    '.intro-grid>div>p':['இந்தப் பகுதி இயக்கத்தின் தோற்றம், நோக்கம், வரலாறு மற்றும் பொதுப் பணிகளை அறிமுகப்படுத்தும். உறுதிப்படுத்தப்பட்ட விவரங்கள் கிடைத்ததும் இங்கு வெளியிடப்படும்.','This section introduces the movement’s origins, purpose, history and public work. Verified details will be published here.'],
+    '.text-link':['அமைப்பைப் பாருங்கள் <span>↗</span>','Explore the Organisation <span>↗</span>'],
+    '.principle-strip':['<span>மக்கள் பங்கேற்பு</span><span>வெளிப்படைத்தன்மை</span><span>பொது பொறுப்பு</span><span>அமைப்பு வளர்ச்சி</span>','<span>Public Participation</span><span>Transparency</span><span>Public Responsibility</span><span>Organisational Growth</span>'],
+    '.news-heading h2':['அதிகாரப்பூர்வ<br><em>தகவல்கள்.</em>','OFFICIAL<br><em>UPDATES.</em>'],
+    '.news-heading>div>p':['கட்சியின் அதிகாரப்பூர்வ வலைப்பதிவில் வெளியாகும் செய்திகள் இங்கு தானாகப் புதுப்பிக்கப்படும்.','News published on the official blog will automatically appear here.'],
+    '.news-source-link':['அதிகாரப்பூர்வ வலைப்பதிவு ↗','Official Blog ↗'],
+    '.section-heading h2':['எங்கள் கொள்கைகள்','OUR PRINCIPLES'],
+    '.section-heading p':['அதிகாரப்பூர்வ கொள்கை ஆவணங்கள் வெளியிடப்பட்டதும் இங்கு முழுமையாகப் பகிரப்படும்.','Official policy documents will be published here when available.'],
+    '.principle-card:nth-child(1) h3':['கொள்கை ஆவணங்கள்','Policy Documents'],
+    '.principle-card:nth-child(1) p':['இயக்கத்தின் கொள்கைகள், நிலைப்பாடுகள் மற்றும் விளக்கங்கள்.','The movement’s principles, positions and explanations.'],
+    '.principle-card:nth-child(2) h3':['பொது திட்டங்கள்','Public Initiatives'],
+    '.principle-card:nth-child(2) p':['முன்மொழிவுகள், திட்டங்கள் மற்றும் அவற்றின் விவரங்கள்.','Proposals, initiatives and their details.'],
+    '.principle-card:nth-child(3) h3':['அறிக்கைகள்','Reports'],
+    '.principle-card:nth-child(3) p':['அறிக்கைகள், தீர்மானங்கள் மற்றும் பொதுப் பதிவுகள்.','Reports, resolutions and public records.'],
+    '.principle-card small':['விரைவில் வெளியிடப்படும்','Coming soon'],
+    '.activity-placeholder strong':['செயல்பாட்டு பதிவுகள் விரைவில்','Activity updates coming soon'],
+    '.activity-placeholder p':['கூட்டங்கள், மக்கள் சந்திப்புகள், நிகழ்ச்சிகள் மற்றும் சமூகச் செயல்பாடுகளின் பதிவுகள் இங்கு வெளியிடப்படும்.','Records of meetings, public interactions, events and community activities will be published here.'],
+    '.organisation-grid h2':['அமைப்பின்<br><em>கட்டமைப்பு.</em>','ORGANISATIONAL<br><em>STRUCTURE.</em>'],
+    '.organisation-grid>div>p':['மாநிலம், மாவட்டம், ஒன்றியம் மற்றும் உள்ளூர் அளவிலான அமைப்பு விவரங்கள் உறுதிசெய்யப்பட்ட பின்னர் இங்கு சேர்க்கப்படும்.','State, district, union and local-level organisational details will be added after verification.'],
+    '.org-list>div:nth-child(1) strong':['மாநில அமைப்பு','State Organisation'],
+    '.org-list>div:nth-child(2) strong':['மாவட்ட அமைப்பு','District Organisation'],
+    '.org-list>div:nth-child(3) strong':['உள்ளூர் அமைப்புகள்','Local Units'],
+    '.org-list small':['விவரங்கள் விரைவில்','Details coming soon'],
+    '.join-band>div>span':['மக்கள் பங்கேற்பு','PUBLIC PARTICIPATION'],
+    '.join-band h2':['இயக்கத்தில் இணைய விரும்புகிறீர்களா?','WOULD YOU LIKE TO JOIN THE MOVEMENT?'],
+    '.join-band p':['உறுப்பினர் சேர்க்கை தொடர்பான தகவல்களைப் பாருங்கள்.','Find information about membership.'],
+    '.join-band>a':['உறுப்பினர் பக்கம் <span>↗</span>','Membership <span>↗</span>'],
+    '.contact h2':['தொடர்பில்<br><em>இருங்கள்.</em>','STAY<br><em>CONNECTED.</em>'],
+    '.contact>div>p':['அதிகாரப்பூர்வ தொடர்பு விவரங்கள் உறுதிசெய்யப்பட்டதும் இங்கு வெளியிடப்படும்.','Official contact details will be published here once verified.'],
+    '.contact-placeholder strong':['தொடர்பு விவரங்கள் விரைவில் அறிவிக்கப்படும்','Contact details will be announced soon'],
+    '.contact-placeholder small':['தவறான அல்லது உறுதிப்படுத்தப்படாத தொடர்பு விவரங்கள் வெளியிடப்படாது.','Unverified contact information will not be published.'],
+    '.footer-brand .brand-name small':['அதிகாரப்பூர்வ இணையதளம்','OFFICIAL WEBSITE'],
+    '.footer-note':['பெயர் மற்றும் அதிகாரப்பூர்வ அடையாளம் பின்னர் புதுப்பிக்கப்படும்.','The name and official identity will be updated later.'],
+    '.copyright':['© <span id="year"></span> மக்கள் இயக்கம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.','© <span id="year"></span> Makkal Iyakkam. All rights reserved.']
+  };
+  const sectionTags = [
+    ['01 <span>இயக்கம் பற்றி</span>','01 <span>ABOUT THE MOVEMENT</span>'],
+    ['02 <span>செய்திகள் மற்றும் அறிவிப்புகள்</span>','02 <span>NEWS & ANNOUNCEMENTS</span>'],
+    ['03 <span>கொள்கைகள் மற்றும் நோக்கங்கள்</span>','03 <span>PRINCIPLES & OBJECTIVES</span>'],
+    ['04 <span>பொதுச் செயல்பாடுகள்</span>','04 <span>PUBLIC ACTIVITIES</span>'],
+    ['05 <span>அமைப்பு</span>','05 <span>ORGANISATION</span>'],
+    ['06 <span>தொடர்பு</span>','06 <span>CONTACT</span>']
+  ];
+  const apply = lang => {
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.language = lang;
+    Object.entries(copy).forEach(([selector, values]) => {
+      document.querySelectorAll(selector).forEach((node, index) => {
+        node.innerHTML = values[lang === 'ta' ? 0 : 1];
+      });
+    });
+    document.querySelectorAll('.section-tag').forEach((node,index) => {
+      node.innerHTML = sectionTags[index][lang === 'ta' ? 0 : 1];
+    });
+    document.querySelectorAll('[data-language]').forEach(button => {
+      const active = button.dataset.language === lang;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    document.title = lang === 'ta' ? 'மக்கள் இயக்கம் | அதிகாரப்பூர்வ இணையதளம்' : 'Makkal Iyakkam | Official Website';
+    window.__sgrLanguage = lang;
+    try { localStorage.setItem('sgr-language', lang); } catch (_) {}
+  };
+  document.querySelectorAll('.language-option').forEach(button => {
+    button.addEventListener('click', () => apply(button.dataset.language));
+  });
+  let initial = 'ta';
+  try { initial = localStorage.getItem('sgr-language') || 'ta'; } catch (_) {}
+  apply(initial);
+})();
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
