@@ -134,7 +134,7 @@ if (year) year.textContent = new Date().getFullYear();
   };
 
   const requestFeedPage = (startIndex) => new Promise((resolve, reject) => {
-    const callbackName = '__sgrBloggerFeedCallback';
+    const callbackName = '__sgrBloggerFeedCallback_' + startIndex + '_' + Math.random().toString(36).slice(2);
     const script = document.createElement('script');
     const timer = window.setTimeout(() => finish(new Error('Feed request timed out')), 18000);
     let settled = false;
@@ -143,6 +143,7 @@ if (year) year.textContent = new Date().getFullYear();
       settled = true;
       window.clearTimeout(timer);
       script.remove();
+      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
       if (error) reject(error);
       else resolve(data);
     };
@@ -173,8 +174,8 @@ if (year) year.textContent = new Date().getFullYear();
     // Blogger's media$thumbnail is usually only 72px wide. Upgrade its size,
     // and prefer the original image embedded in the full post content.
     const upgradeImage = value => value ? value
-      .replace(/\\/s\\d+(?:-c)?\\//, '/s1600/')
-      .replace(/=s\\d+(?:-c)?$/, '=s1600') : '';
+      .replace(/\/s\d+(?:-c)?\//, '/s1600/')
+      .replace(/=s\d+(?:-c)?$/, '=s1600') : '';
     const image = upgradeImage(contentImage) || upgradeImage(thumbnailImage) || '';
     const excerpt = (parsed.body.textContent || '').replace(/\s+/g, ' ').trim();
     const labels = (entry.category || []).map(item => item.term).filter(Boolean);
