@@ -99,6 +99,11 @@ if (toggle && nav) {
       button.setAttribute('aria-pressed', String(active));
     });
     document.title = lang === 'ta' ? 'மக்கள் இயக்கம் | அதிகாரப்பூர்வ இணையதளம்' : 'Makkal Iyakkam | Official Website';
+    const nav = document.querySelector('.nav');
+    if (nav) nav.setAttribute('aria-label', lang === 'ta' ? 'முக்கிய வழிசெலுத்தல்' : 'Main navigation');
+    document.querySelectorAll('.news-card-link').forEach(link => { if (link.firstChild) link.firstChild.textContent = lang === 'ta' ? 'முழுச் செய்தியைப் படிக்க ' : 'Read full story '; });
+    const count = document.getElementById('newsCount');
+    if (count && count.textContent) { const number = count.textContent.match(/[0-9,]+/); if (number) count.textContent = number[0] + (lang === 'ta' ? ' செய்திகள்' : ' posts'); }
     window.__sgrLanguage = lang;
     try { localStorage.setItem('sgr-language', lang); } catch (_) {}
   };
@@ -155,7 +160,7 @@ if (year) year.textContent = new Date().getFullYear();
   const safeDate = value => {
     const date = new Date(value || '');
     if (Number.isNaN(date.getTime())) return 'தேதி குறிப்பிடப்படவில்லை';
-    return new Intl.DateTimeFormat('ta-IN', {day:'numeric', month:'short', year:'numeric'}).format(date);
+    return new Intl.DateTimeFormat(window.__sgrLanguage === 'en' ? 'en-IN' : 'ta-IN', {day:'numeric', month:'short', year:'numeric'}).format(date);
   };
 
   const getPostData = entry => {
@@ -220,7 +225,7 @@ if (year) year.textContent = new Date().getFullYear();
     link.href = post.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.append('முழுச் செய்தியைப் படிக்க ');
+    link.append(window.__sgrLanguage === 'en' ? 'Read full story ' : 'முழுச் செய்தியைப் படிக்க ');
     const arrow = document.createElement('span');
     arrow.textContent = '↗';
     link.appendChild(arrow);
@@ -236,7 +241,7 @@ if (year) year.textContent = new Date().getFullYear();
       let loaded = 0;
       const seen = new Set();
       while (startIndex <= total) {
-        setStatus(loaded ? loaded + ' செய்திகள் ஏற்றப்பட்டுள்ளன...' : 'செய்திகள் ஏற்றப்படுகின்றன...');
+        setStatus(loaded ? loaded + (window.__sgrLanguage === 'en' ? ' posts loaded...' : ' செய்திகள் ஏற்றப்பட்டுள்ளன...') : (window.__sgrLanguage === 'en' ? 'Loading news...' : 'செய்திகள் ஏற்றப்படுகின்றன...'));
         const data = await requestFeedPage(startIndex);
         const feed = data && data.feed;
         if (!feed) throw new Error('Invalid Blogger feed response');
@@ -257,20 +262,20 @@ if (year) year.textContent = new Date().getFullYear();
         if (entries.length < pageSize) break;
       }
       if (!loaded) {
-        setStatus('தற்போது வலைப்பதிவில் செய்திகள் இல்லை. அதிகாரப்பூர்வ வலைப்பதிவைப் பாருங்கள்.', true);
+        setStatus(window.__sgrLanguage === 'en' ? 'There are no posts available right now. Visit the official blog.' : 'தற்போது வலைப்பதிவில் செய்திகள் இல்லை. அதிகாரப்பூர்வ வலைப்பதிவைப் பாருங்கள்.', true);
       } else {
-        setStatus('அதிகாரப்பூர்வ வலைப்பதிவிலிருந்து செய்திகள் தானாகப் புதுப்பிக்கப்படுகின்றன.');
+        setStatus(window.__sgrLanguage === 'en' ? 'News updates automatically from the official blog.' : 'அதிகாரப்பூர்வ வலைப்பதிவிலிருந்து செய்திகள் தானாகப் புதுப்பிக்கப்படுகின்றன.');
       }
-      countNode.textContent = loaded ? loaded + ' செய்திகள்' : '';
+      countNode.textContent = loaded ? loaded + (window.__sgrLanguage === 'en' ? ' posts' : ' செய்திகள்') : '';
     } catch (error) {
       console.error('Blogger news feed error:', error);
-      setStatus('செய்திகளை இப்போது ஏற்ற முடியவில்லை. அதிகாரப்பூர்வ வலைப்பதிவில் நேரடியாகப் பார்க்கலாம்.', true);
+      setStatus(window.__sgrLanguage === 'en' ? 'News could not be loaded. You can visit the official blog directly.' : 'செய்திகளை இப்போது ஏற்ற முடியவில்லை. அதிகாரப்பூர்வ வலைப்பதிவில் நேரடியாகப் பார்க்கலாம்.', true);
       const fallback = document.createElement('a');
       fallback.className = 'news-card-link';
       fallback.href = 'https://pmkoff.blogspot.com/';
       fallback.target = '_blank';
       fallback.rel = 'noopener noreferrer';
-      fallback.textContent = 'PMK அதிகாரப்பூர்வ வலைப்பதிவைத் திறக்க ↗';
+      fallback.textContent = window.__sgrLanguage === 'en' ? 'Open the official blog ↗' : 'PMK அதிகாரப்பூர்வ வலைப்பதிவைத் திறக்க ↗';
       feedNode.appendChild(fallback);
     }
   };
