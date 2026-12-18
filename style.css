@@ -26,3 +26,43 @@
 .news-footer a{color:var(--wine);font-weight:800}
 @media(max-width:900px){.news-card{flex-basis:clamp(270px,48vw,340px)}}
 @media(max-width:720px){.news-heading{display:block}.news-source-link{margin-top:18px}.news-card{flex-basis:min(84vw,340px)}.news-card-body{padding:16px}.news-footer{align-items:flex-start;flex-direction:column}}
+
+/* Brand hierarchy: yellow primary, deep red secondary, blue highlight */
+:root{--wine:#D62828;--wine2:#003049;--gold:#FCBF49;--gold-light:#FCBF49;--cream:#fffaf0;--paper:#fffaf0}
+.announcement{background:var(--gold);color:#D62828}
+.brand-symbol{background:var(--gold);color:#D62828;border-color:#D62828}
+.brand-name strong{color:#D62828}
+.nav-join{background:var(--gold);color:#D62828;border:1px solid #D62828}
+.nav-join span{color:#003049}
+.hero h1{color:#D62828}
+.hero h1 em{color:#D62828;background:linear-gradient(transparent 72%,#FCBF49 72%)}
+.eyebrow,.section-tag{color:#003049}
+.eyebrow i{background:#003049}
+.button-primary{background:#FCBF49;color:#D62828;border:1px solid #D62828}
+.button-primary span{color:#003049}
+.button-secondary{border-color:#003049;color:#D62828}
+.text-link{color:#D62828;border-color:#FCBF49}
+.text-link span{color:#003049}
+.principles{background:#fff0d3}
+.principle-card.featured{background:#FCBF49;border-color:#D62828;color:#D62828}
+.principle-card.featured>span,.principle-card.featured h3{color:#D62828}
+.principle-card.featured p{color:#613333}
+.principle-card.featured small{color:#003049}
+.activity-icon{background:#FCBF49;color:#D62828}
+.news-source-link{border-color:#FCBF49;color:#D62828}
+.news-card-link,.news-footer a{color:#D62828}
+.news-card-link span{color:#003049}
+.join-band{background:#FCBF49}
+.join-band h2{color:#D62828}
+.join-band>a{background:#D62828;color:#fffaf0}
+.join-band>a span{color:#003049}
+.contact{background:#D62828}
+.contact .section-tag{color:#FCBF49}
+.contact h2 em{color:#FCBF49}
+.contact-placeholder{border-color:#FCBF49}
+.footer{background:#003049}
+.footer .brand-symbol{background:#FCBF49;color:#D62828}
+.hero-photo-frame{box-shadow:0 28px 65px #D6282822}
+.visual-index>span{color:#D62828}
+.visual-index i{background:#003049}
+.news-feed::-webkit-scrollbar-thumb{background:#FCBF49}
