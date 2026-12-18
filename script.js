@@ -285,27 +285,20 @@ if (year) year.textContent = new Date().getFullYear();
 })();
 
 
-/* Load the supplied hand-traced signature as transparent inline SVG and draw it */
+
+
+/* Smooth in-page navigation with sticky-header offset */
 (() => {
-  const holder = document.getElementById('signatureWrap');
-  if (!holder) return;
-  fetch('assert/signature.svg?v=1')
-    .then(response => { if (!response.ok) throw new Error('Signature asset unavailable'); return response.text(); })
-    .then(markup => {
-      const parsed = new DOMParser().parseFromString(markup, 'image/svg+xml');
-      const svg = parsed.documentElement;
-      if (svg.nodeName.toLowerCase() !== 'svg') throw new Error('Invalid signature SVG');
-      holder.insertBefore(document.importNode(svg, true), holder.firstChild);
-      const strokes = [...holder.querySelectorAll('.signature-stroke')];
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      strokes.forEach((path, index) => {
-        const length = path.getTotalLength();
-        path.style.setProperty('--path-length', length);
-        path.style.strokeDasharray = length;
-        path.style.strokeDashoffset = reduceMotion ? 0 : length;
-        path.style.setProperty('--stroke-order', index);
-      });
-      if (!reduceMotion) requestAnimationFrame(() => holder.classList.add('is-drawing'));
-    })
-    .catch(error => console.error('Signature loading failed:', error));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
+    if (history.pushState) history.pushState(null, '', hash);
+  });
 })();
