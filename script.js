@@ -188,8 +188,12 @@ if (year) year.textContent = new Date().getFullYear();
   };
 
   const makeCard = post => {
-    const card = document.createElement('article');
+    const card = document.createElement('a');
     card.className = 'news-card';
+    card.href = post.url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    card.setAttribute('aria-label', (window.__sgrLanguage === 'en' ? 'Read news: ' : 'செய்தியைப் படிக்க: ') + post.title);
     if (post.image) {
       const image = document.createElement('img');
       image.className = 'news-card-image';
@@ -219,11 +223,8 @@ if (year) year.textContent = new Date().getFullYear();
       excerpt.textContent = post.excerpt;
       body.appendChild(excerpt);
     }
-    const link = document.createElement('a');
+    const link = document.createElement('span');
     link.className = 'news-card-link';
-    link.href = post.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
     link.append(window.__sgrLanguage === 'en' ? 'Read full story ' : 'முழுச் செய்தியைப் படிக்க ');
     const arrow = document.createElement('span');
     arrow.textContent = '↗';
