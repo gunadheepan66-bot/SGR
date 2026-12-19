@@ -298,3 +298,67 @@ if (year) year.textContent = new Date().getFullYear();
     if (history.pushState) history.pushState(null, '', hash);
   });
 })();
+
+
+/* Premium but restrained page motion */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  let ticking = false;
+
+  const updateProgress = () => {
+    const max = root.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    root.style.setProperty('--sgr-scroll-progress', progress);
+    ticking = false;
+  };
+
+  const requestProgressUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateProgress);
+  };
+
+  updateProgress();
+  window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+  window.addEventListener('resize', requestProgressUpdate, { passive: true });
+
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  const revealItems = document.querySelectorAll(
+    '.intro-grid, .principle-strip, .news-heading, .news-status, .section-heading, .principle-card, .activity-placeholder, .organisation-grid, .join-band, .contact-placeholder'
+  );
+  revealItems.forEach((item, index) => {
+    item.classList.add('sgr-reveal');
+    if (item.classList.contains('principle-card')) {
+      item.style.setProperty('--sgr-reveal-delay', (index % 3) * 75 + 'ms');
+    }
+  });
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+  revealItems.forEach(item => revealObserver.observe(item));
+
+  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const sections = navLinks
+    .map(link => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
+    .filter(item => item.section);
+
+  if (sections.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        sections.forEach(item => {
+          if (item.section === entry.target) item.link.setAttribute('aria-current', 'location');
+          else item.link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-22% 0px -62% 0px', threshold: 0 });
+    sections.forEach(item => navObserver.observe(item.section));
+  }
+})();
