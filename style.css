@@ -1048,3 +1048,12 @@ section[id] { scroll-margin-top: 86px; }
   outline-offset: 4px;
 }
 .news-card .news-card-link { pointer-events: none; }
+
+
+/* Membership CTA: gentle attention cue without distracting from navigation */
+.nav-join,.join-band>a,.hero-actions a[href="join.html"]{position:relative;overflow:hidden;isolation:isolate}
+.nav-join::after,.join-band>a::after,.hero-actions a[href="join.html"]::after{content:"";position:absolute;top:-80%;left:-45%;width:28%;height:260%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:rotate(22deg);animation:sgr-membership-shine 4.8s ease-in-out infinite;pointer-events:none}
+.nav-join:hover,.join-band>a:hover,.hero-actions a[href="join.html"]:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0003}
+.nav-join:active,.join-band>a:active,.hero-actions a[href="join.html"]:active{transform:scale(.96)}
+@keyframes sgr-membership-shine{0%,65%{left:-45%}100%{left:135%}}
+@media(prefers-reduced-motion:reduce){.nav-join::after,.join-band>a::after,.hero-actions a[href="join.html"]::after{animation:none}}
