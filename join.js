@@ -68,7 +68,7 @@ const updateLocationLanguage=lang=>{
 const SGR_MEMBER_COUNT_MODE='demo';
 const SGR_DEMO_MEMBER_COUNT=1000;
 const countElement=document.querySelector('#memberCount');
-if(countElement)countElement.textContent=SGR_DEMO_MEMBER_COUNT.toLocaleString('en-IN');
+if(countElement){window.setTimeout(()=>{countElement.textContent=SGR_DEMO_MEMBER_COUNT.toLocaleString('en-IN');countElement.classList.remove('count-skeleton');countElement.removeAttribute('aria-label');},650);}
 const counterLabel=document.querySelector('.count-label');
 const counterNote=document.querySelector('.member-count small');
 const setCounterLanguage=lang=>{
