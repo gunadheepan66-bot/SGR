@@ -1057,3 +1057,123 @@ section[id] { scroll-margin-top: 86px; }
 .nav-join:active,.join-band>a:active,.hero-actions a[href="join.html"]:active{transform:scale(.96)}
 @keyframes sgr-membership-shine{0%,65%{left:-45%}100%{left:135%}}
 @media(prefers-reduced-motion:reduce){.nav-join::after,.join-band>a::after,.hero-actions a[href="join.html"]::after{animation:none}}
+
+
+/* BRAND PALETTE UPDATE — 2026-12-28
+   Base: #FFA51F. Orange is reserved for interactive elements.
+   Supporting shades maintain the existing dark editorial layout.
+*/
+:root {
+  --sgr-orange: #FFA51F;
+  --sgr-orange-hover: #FFB84D;
+  --sgr-orange-soft: #3B2A16;
+  --sgr-orange-pale: #211B14;
+  --sgr-orange-dark: #6B3F0B;
+}
+/* Keep orange focused on clickable controls and clear interaction states. */
+.nav-join,
+.button-primary,
+.news-source-link,
+.join-band > a,
+.hero-actions a[href="join.html"] {
+  background: var(--sgr-orange);
+  border-color: var(--sgr-orange);
+  color: #21180D;
+}
+.nav-join:hover,
+.button-primary:hover,
+.news-source-link:hover,
+.join-band > a:hover,
+.hero-actions a[href="join.html"]:hover {
+  background: var(--sgr-orange-hover);
+  border-color: var(--sgr-orange-hover);
+  color: #21180D;
+}
+.nav>a:not(.nav-join):hover,
+.footer-links a:hover,
+.text-link:hover,
+.news-card-link:hover,
+.news-footer a:hover {
+  color: var(--sgr-orange);
+}
+:focus-visible {
+  outline-color: var(--sgr-orange);
+}
+/* Non-interactive palette: warm neutral surfaces and readable contrast. */
+:root {
+  --yellow: var(--sgr-orange);
+  --yellow-soft: var(--sgr-orange-soft);
+  --yellow-pale: var(--sgr-orange-pale);
+  --red: #D5A064;
+  --red-dark: var(--sgr-orange-dark);
+  --ink: #F4EEDF;
+  --muted: #B9AF9E;
+  --paper: #171614;
+  --white: #211F1B;
+  --line: #39342B;
+}
+.hero {
+  background: radial-gradient(ellipse at 78% 45%, #382817 0%, #211D17 38%, #171614 76%);
+}
+.hero h1,
+.hero h1 em,
+.section h2,
+.organisation h2,
+.news-heading h2 {
+  color: #F4EEDF;
+}
+.hero h1 em,
+.section h2 em,
+.organisation h2 em {
+  background: linear-gradient(transparent 76%, #FFA51F35 76%);
+}
+.eyebrow,
+.section-tag,
+.visual-index > span,
+.photo-caption span {
+  color: var(--sgr-orange);
+}
+.hero-photo-frame {
+  box-shadow: 18px 18px 0 #FFA51F;
+}
+.hero-photo-frame:after {
+  background: linear-gradient(transparent, #211714A8);
+}
+.principle-card.featured,
+.principle-strip span:first-child {
+  background: var(--sgr-orange-soft);
+  border-color: #8B5A25;
+  color: #F4EEDF;
+}
+.activity-icon {
+  background: var(--sgr-orange-soft);
+  color: var(--sgr-orange);
+}
+.join-band {
+  background: #211B14;
+  border-top: 1px solid #49351E;
+  border-bottom: 1px solid #49351E;
+}
+.join-band > div > span,
+.join-band h2 {
+  color: var(--sgr-orange);
+}
+.join-band p {
+  color: #C9BDAE;
+}
+.contact {
+  background: #211B14;
+}
+.contact .section-tag,
+.contact .section-tag span,
+.contact h2 em {
+  color: var(--sgr-orange);
+}
+.footer {
+  background: #11100F;
+}
+@media (max-width: 560px) {
+  .hero-photo-frame {
+    box-shadow: 8px 8px 0 #FFA51F;
+  }
+}
