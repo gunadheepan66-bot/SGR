@@ -83,3 +83,39 @@ footer{border-color:var(--line);color:var(--muted)}
 .step-progress{position:absolute;left:0;top:0;height:2px;width:0;background:var(--yellow);transition:width .35s ease}
 .step.active b{box-shadow:0 0 0 4px #F5C54218}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* BRAND PALETTE UPDATE — 2026-12-28 */
+:root {
+  --sgr-orange: #FFA51F;
+  --sgr-orange-hover: #FFB84D;
+  --sgr-orange-soft: #3B2A16;
+  --sgr-orange-dark: #6B3F0B;
+}
+button,
+[type="submit"],
+.btn,
+.button,
+a.button,
+a[href*="submit"],
+.download-button {
+  accent-color: var(--sgr-orange);
+}
+button[type="submit"],
+[type="submit"],
+.btn-primary,
+.button-primary,
+.download-button {
+  background: var(--sgr-orange);
+  border-color: var(--sgr-orange);
+  color: #21180D;
+}
+button[type="submit"]:hover,
+[type="submit"]:hover,
+.btn-primary:hover,
+.button-primary:hover,
+.download-button:hover {
+  background: var(--sgr-orange-hover);
+  border-color: var(--sgr-orange-hover);
+}
+:focus-visible { outline-color: var(--sgr-orange); }
