@@ -365,3 +365,47 @@ if (year) year.textContent = new Date().getFullYear();
     sections.forEach(item => navObserver.observe(item.section));
   }
 })();
+
+
+/* Pointer tilt for cards, and scroll-triggered title mask reveal. */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!reduceMotion && finePointer) {
+    document.querySelectorAll('.principle-card,.news-card,.hero-photo-frame').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const rotateY = (x - .5) * 9;
+        const rotateX = (.5 - y) * 7;
+        card.style.transform = 'perspective(900px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-3px)';
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+      card.addEventListener('pointercancel', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  const titles = document.querySelectorAll('.hero h1,.section h2,.news-heading h2,.principle-card h3,.join-band h2');
+  titles.forEach(title => title.classList.add('sgr-title-mask'));
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    titles.forEach(title => title.classList.add('is-unmasked'));
+    return;
+  }
+
+  const titleObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-unmasked');
+      observer.unobserve(entry.target);
+    });
+  }, {threshold:0.18,rootMargin:'0px 0px -24px 0px'});
+
+  titles.forEach(title => titleObserver.observe(title));
+})();
